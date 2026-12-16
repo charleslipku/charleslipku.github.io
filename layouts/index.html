@@ -1,7 +1,7 @@
 {{ define "main" }}
   {{- partial "hero.html" . -}}
   <div class="recruitment">
-    <p><strong>Openings:</strong> {{ .Site.Data.students.recruitment }}</p>
+    <p><strong>Openings:</strong> {{ .Site.Data.students.recruitment | markdownify }}</p>
   </div>
   {{- partial "news.html" . -}}
   {{- partial "research.html" . -}}

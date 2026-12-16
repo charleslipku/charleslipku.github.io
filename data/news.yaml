@@ -1,3 +1,16 @@
+- date: "2026-12-07"
+  text: >
+    Our paper “Auditing Hidden Reasoning Charges in Commercial LLM APIs through Token-Usage Prediction” has been accepted for publication in *npj Artificial Intelligence*!
+
+- date: "2026-09-24"
+  text: >
+    Four of our papers were accepted to the **NeurIPS 2026** main track! They cover
+    [spatial reasoning for robot manipulation (ROCKET)](https://openreview.net/forum?id=XvSZyjKLY8),
+    [latent world models (ThinkJEPA)](https://openreview.net/forum?id=gBPgg0KWK7),
+    [spectral constraints for hyper-connections](https://openreview.net/forum?id=fdD9ZLPpxL), and
+    [detecting model substitution in LLM services (SumMark)](https://openreview.net/forum?id=DysqVLjr3q).
+    Congratulations to Guoheng, Haichao, Zhaoyi, Ziyi, and all our coauthors!
+
 - date: "2026-08-07"
   text: >
     I'm honored to receive the NSF CAREER Award! Deeply grateful to my students, collaborators, mentors, and colleagues whose support has made this possible.
