@@ -10,7 +10,7 @@
   </main>
   {{- partial "footer.html" . -}}
   {{ $mainJS := resources.Get "js/main.js" | minify }}
-  {{ $bibJS := resources.Get "js/bibtex.js" | minify }}
+  {{ $bibJS := resources.Get "js/bibtex.js" | minify | fingerprint }}
   <script src="{{ $mainJS.RelPermalink }}"></script>
   <script src="{{ $bibJS.RelPermalink }}"></script>
 </body>

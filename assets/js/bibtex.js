@@ -14,7 +14,7 @@
       var fre = /(\w+)\s*=\s*[\{"]([^}"]*?)[\}"]/g;
       var fm;
       while ((fm = fre.exec(body)) !== null) {
-        entry.fields[fm[1].toLowerCase()] = fm[2].trim();
+        entry.fields[fm[1].toLowerCase()] = fm[2].trim().replace(/\\&/g, '&');
       }
       entries.push(entry);
     }
@@ -23,12 +23,17 @@
 
   function getYear(e) { return parseInt(e.fields.year) || 0; }
 
+  function escapeHTML(text) {
+    return text.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
   function formatAuthors(raw) {
     if (!raw) return '';
     return raw.split(' and ').map(function (a) {
       var parts = a.trim().split(',');
-      if (parts.length === 2) return parts[1].trim() + ' ' + parts[0].trim();
-      return a.trim();
+      var name = parts.length === 2 ? parts[1].trim() + ' ' + parts[0].trim() : a.trim();
+      return name === 'Ang Li' || name === 'A Li' ? '<strong>' + name + '</strong>' : escapeHTML(name);
     }).join(', ');
   }
 
@@ -37,39 +42,37 @@
   }
 
   function renderLinks(e) {
-    var html = '';
-    if (e.fields.pdf) {
-      var u = e.fields.pdf;
-      if (u && !u.startsWith('http')) u = '/bib/' + u;
-      html += '<a href="' + u + '" target="_blank">[PDF]</a> ';
-    }
-    if (e.fields.html) html += '<a href="' + e.fields.html + '" target="_blank">[HTML]</a> ';
-    if (e.fields.code) html += '<a href="' + e.fields.code + '" target="_blank">[Code]</a> ';
-    if (e.fields.arxiv) html += '<a href="' + e.fields.arxiv + '" target="_blank">[arXiv]</a> ';
-    return html;
+    var labels = { pdf: 'PDF', html: 'Paper', code: 'Code', arxiv: 'arXiv' };
+    return Object.keys(labels).map(function (field) {
+      var url = e.fields[field];
+      if (!url) return '';
+      if (field === 'pdf' && !url.includes(':')) url = '/bib/' + url;
+      if (!/^(https?:\/\/|\/bib\/)/.test(url)) return '';
+      return '<a href="' + escapeHTML(url) + '" target="_blank" rel="noopener">[' + labels[field] + ']</a>';
+    }).join(' ');
   }
 
   function abbrBadge(e) {
     if (!e.fields.abbr) return '';
-    return '<span class="pub-abbr">' + e.fields.abbr + '</span>';
+    return '<span class="pub-abbr">' + escapeHTML(e.fields.abbr) + '</span>';
   }
 
   function awardBadge(e) {
     if (!e.fields.award) return '';
-    return '<div class="pub-award">' + e.fields.award + '</div>';
+    return '<div class="pub-award">' + escapeHTML(e.fields.award) + '</div>';
   }
 
   function renderEntry(e, withImage) {
     var authors = formatAuthors(e.fields.author);
-    var title = e.fields.title || '';
-    var v = venue(e);
-    var year = e.fields.year || '';
+    var title = escapeHTML(e.fields.title || '');
+    var v = escapeHTML(venue(e));
+    var year = escapeHTML(e.fields.year || '');
     var links = renderLinks(e);
 
     if (withImage) {
       var imgSrc = e.fields.preview ? '/img/pubs/' + e.fields.preview : '';
       var imgTag = imgSrc
-        ? '<img class="pub-thumb" src="' + imgSrc + '" alt="">'
+        ? '<img class="pub-thumb" src="' + escapeHTML(imgSrc) + '" alt="">'
         : '<div class="pub-thumb"></div>';
       return '<div class="pub-entry-selected">' + imgTag +
         '<div class="pub-info">' +
@@ -85,19 +88,32 @@
       '<div class="pub-title">' + abbrBadge(e) + title + '</div>' +
       '<div class="pub-authors">' + authors + '</div>' +
       '<div class="pub-venue">' + v + (year ? ', ' + year : '') + '</div>' +
+      awardBadge(e) +
       (links ? '<div class="pub-links">' + links + '</div>' : '') +
       '</div>';
   }
 
-  fetch('/bib/papers.bib')
-    .then(function (r) { return r.text(); })
+  fetch('/bib/papers.bib', { cache: 'no-cache' })
+    .then(function (r) {
+      if (!r.ok) throw Error('Could not load the bibliography');
+      return r.text();
+    })
     .then(function (text) {
       var entries = parseBib(text);
-      var sorted = entries.slice().sort(function (a, b) { return getYear(b) - getYear(a); });
+      if (!entries.length) throw Error('No entries in bibliography');
+      var sorted = entries.slice().sort(function (a, b) {
+        var byYear = getYear(b) - getYear(a);
+        if (byYear) return byYear;
+        var preA = /preprint/i.test(venue(a)), preB = /preprint/i.test(venue(b));
+        if (preA !== preB) return preA ? 1 : -1;
+        if (preA) return (b.fields.arxiv || '').localeCompare(a.fields.arxiv || '');
+        return (a.fields.abbr || venue(a)).localeCompare(b.fields.abbr || venue(b));
+      });
+      tabsEl.querySelector('[data-tab="all"]').textContent = 'All (' + sorted.length + ')';
 
       // Collect years >= 2020, descending
       var yearsSet = {};
-      sorted.forEach(function (e) { var y = getYear(e); if (y >= 2020) yearsSet[y] = true; });
+      sorted.forEach(function (e) { var y = getYear(e); if (y >= 2020) yearsSet[y] = (yearsSet[y] || 0) + 1; });
       var years = Object.keys(yearsSet).map(Number).sort(function (a, b) { return b - a; });
 
       // Append year tabs after "Selected" and "All"
@@ -105,13 +121,14 @@
         var btn = document.createElement('button');
         btn.className = 'pub-tab';
         btn.dataset.tab = String(y);
-        btn.textContent = y;
+        btn.textContent = y + ' (' + yearsSet[y] + ')';
+        btn.setAttribute('aria-pressed', 'false');
         tabsEl.appendChild(btn);
       });
 
       function show(tab) {
         if (tab === 'selected') {
-          var sel = entries.filter(function (e) { return e.fields.selected === 'true'; });
+          var sel = sorted.filter(function (e) { return e.fields.selected === 'true'; });
           container.innerHTML = sel.length
             ? sel.map(function (e) { return renderEntry(e, true); }).join('')
             : '<p>No selected publications.</p>';
@@ -131,8 +148,10 @@
       tabsEl.addEventListener('click', function (ev) {
         var btn = ev.target.closest('.pub-tab');
         if (!btn) return;
-        tabsEl.querySelectorAll('.pub-tab').forEach(function (t) { t.classList.remove('active'); });
-        btn.classList.add('active');
+        tabsEl.querySelectorAll('.pub-tab').forEach(function (t) {
+          t.classList.toggle('active', t === btn);
+          t.setAttribute('aria-pressed', String(t === btn));
+        });
         show(btn.dataset.tab);
       });
     })
