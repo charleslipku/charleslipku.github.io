@@ -2,6 +2,16 @@
   text: >
     Our paper “Auditing Hidden Reasoning Charges in Commercial LLM APIs through Token-Usage Prediction” has been accepted for publication in *npj Artificial Intelligence*!
 
+- date: "2026-12-06"
+  text: >
+    In our new preprint [EVA](https://arxiv.org/abs/2612.09399), we use 3D geometry to help vision-language models plan several robot motions at once.
+    On real-world manipulation tasks, EVA achieved a **5.2× speedup** over Guava, cutting average trial time from 301 to 58 seconds.
+
+- date: "2026-12-02"
+  text: >
+    Our paper [DIVA](https://arxiv.org/abs/2610.09144) was accepted to the **AAAI 2027** main track!
+    Special congratulations to Kaixi Feng, a first-year undergraduate who led the project from defining the research question to running experiments on real robots.
+
 - date: "2026-09-24"
   text: >
     Four of our papers were accepted to the **NeurIPS 2026** main track! They cover
@@ -13,11 +23,24 @@
 
 - date: "2026-08-07"
   text: >
-    I'm honored to receive the NSF CAREER Award! Deeply grateful to my students, collaborators, mentors, and colleagues whose support has made this possible.
+    I’m honored to receive the **NSF CAREER Award** for my project *The Co-Evolve Ecosystem*!
+    We’ll study how robots with different hardware can learn from one another’s experiences while keeping their data local.
+    I’m deeply grateful to my students, collaborators, and mentors. [UMD News](https://ece.umd.edu/news/story/ece-professor-ang-li-receives-2026-nsf-career-award)
 
 - date: "2026-06-18"
   text: >
     We have two papers accepted by ECCV 2026! Congratulations to [Bowei](https://bowei.netlify.app/), [Shwai](https://shwai-he.github.io/), and our collaborators.
+
+- date: "2026-06-08"
+  text: >
+    I’m grateful to receive the **Cisco Research Award** for the second consecutive year!
+    This year’s award supports our work on making vision-language-action models more efficient for robots.
+
+- date: "2026-06-05"
+  text: >
+    I’m excited to serve as a co-PI on a new **$1.8M DARPA project** to make AI systems more energy-efficient.
+    The project is led by my UMD colleague Cunxi Yu in collaboration with Northrop Grumman.
+    [UMD News](https://isr.umd.edu/news/story/umd-ece-team-launches-18m-darpa-project-to-make-ai-energyaware)
 
 - date: "2026-05-01"
   text: >
