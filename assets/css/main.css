@@ -87,7 +87,38 @@ li { margin-bottom: .35rem; }
 .news-list li { display: flex; gap: .75rem; margin-bottom: .5rem; align-items: baseline; }
 .news-date { flex-shrink: 0; font-size: .8rem; color: var(--text-muted); min-width: 6.5rem; font-weight: 500; }
 
-/* === Research (collapsible) === */
+/* === Research === */
+.research-intro { margin-bottom: 1.25rem; text-wrap: pretty; }
+.research-intro strong { font-size: 1.15rem; letter-spacing: -.015em; }
+.research-intro p + p { margin-top: .5rem; }
+.research-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; }
+.research-card {
+  display: flex; flex-direction: column; min-width: 0; overflow: hidden; container-type: inline-size;
+  border: 1px solid var(--border); border-radius: .55rem;
+}
+.research-figure {
+  display: flex; aspect-ratio: 4 / 1; gap: 2px; contain: size; flex-shrink: 0;
+  border-bottom: 1px solid #eee;
+}
+.research-figure img { flex: 1; min-width: 0; width: 100%; height: 100%; object-fit: contain; }
+.research-figure img:not(:only-child) { object-fit: cover; }
+.research-card h3 { margin: .9rem 1rem .4rem; line-height: 1.35; font-size: 1.08rem; text-wrap: balance; }
+.research-card p { margin: 0 1rem .65rem; line-height: 1.55; font-size: .92rem; color: #444; text-wrap: pretty; }
+.research-card ul {
+  list-style: none; display: flex; flex-wrap: wrap; gap: .15rem 1rem;
+  padding: 0 1rem .75rem; margin-top: auto;
+}
+.research-card li { margin: 0; }
+.research-card a { display: inline-block; padding: .15rem 0; font-size: .85rem; font-weight: 600; }
+@media (max-width: 768px) {
+  .research-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@container (max-width: 385px) {
+  .research-card ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .research-card a { padding-block: .3rem; }
+}
+
+/* === Collapsible courses === */
 .collapsible { margin-bottom: .75rem; border: 1px solid var(--border); border-radius: var(--radius); }
 .collapsible-header {
   width: 100%; background: none; border: none; padding: .75rem 1rem;
@@ -103,7 +134,6 @@ li { margin-bottom: .35rem; }
   padding: 0 1rem;
 }
 .collapsible.open .collapsible-body { max-height: 500px; padding: .5rem 1rem 1rem; }
-.research-summary { font-weight: 500; margin-bottom: .5rem; }
 
 /* === Talks === */
 .talks-list { padding-left: 1.25rem; }
