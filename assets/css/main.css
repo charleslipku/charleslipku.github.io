@@ -65,13 +65,21 @@ li { margin-bottom: .35rem; }
 .section + .section { border-top: none; }
 
 /* === Hero === */
-.hero { display: flex; gap: 2rem; align-items: flex-start; }
-.hero-photo { flex-shrink: 0; }
-.hero-photo img { width: 200px; border-radius: var(--radius); }
-.hero-subtitle { color: var(--text-muted); margin-bottom: .75rem; font-size: .95rem; }
-.bio-content p { margin-bottom: .75rem; }
-.social-links { display: flex; gap: .75rem; margin-top: .75rem; }
-.social-links a { color: var(--text-muted); transition: color .15s; }
+.hero-section { padding-bottom: .75rem; }
+.hero {
+  display: grid; grid-template-columns: 250px minmax(0, 1fr);
+  align-items: center; column-gap: 2.25rem;
+}
+.hero-photo img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+.hero-heading h1 { line-height: 1.2; margin-bottom: .4rem; }
+.hero-subtitle { color: var(--text-muted); font-size: .95rem; text-wrap: balance; }
+.bio-content { margin-top: .8rem; line-height: 1.58; text-wrap: pretty; }
+.bio-content p + p { margin-top: .75rem; }
+.social-links { display: flex; justify-content: center; gap: .4rem; margin-top: .65rem; }
+.social-links a {
+  display: grid; place-items: center; width: 2.2rem; height: 2.2rem;
+  color: var(--text-muted); transition: color .15s;
+}
 .social-links a:hover { color: var(--accent); }
 
 /* === News === */
@@ -159,10 +167,31 @@ li { margin-bottom: .35rem; }
 }
 
 /* === Responsive === */
+@media (max-width: 960px) {
+  .hero {
+    grid-template-columns: 130px minmax(0, 1fr);
+    grid-template-areas: "photo heading" "photo links" "bio bio";
+    column-gap: 1.5rem;
+  }
+  .hero-photo, .hero-bio { display: contents; }
+  .hero-photo img { grid-area: photo; }
+  .hero-heading { grid-area: heading; align-self: end; }
+  .social-links { grid-area: links; align-self: start; justify-content: start; }
+  .bio-content { grid-area: bio; margin-top: 1.25rem; }
+}
+@media (max-width: 560px) {
+  .hero-section { padding-top: 1.5rem; }
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "photo" "heading" "links" "bio";
+    justify-items: center;
+  }
+  .hero-photo img { width: 132px; }
+  .hero-heading { margin-top: .85rem; text-align: center; }
+  .social-links a { width: 44px; height: 44px; }
+  .bio-content { margin-top: .75rem; }
+}
 @media (max-width: 768px) {
-  .hero { flex-direction: column; align-items: center; text-align: center; }
-  .hero-photo img { width: 160px; }
-  .social-links { justify-content: center; }
   .nav-toggle { display: block; }
   .nav-links {
     display: none; flex-direction: column; position: absolute;
