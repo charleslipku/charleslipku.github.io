@@ -1,3 +1,12 @@
+- date: "2026-12-17"
+  text: >
+    Four of our papers were accepted to **ICLR 2027**!
+    They cover [streaming inference for world-action models (Staircase Policy)](https://arxiv.org/abs/2609.36471),
+    [redundancy in vision-language-action models (Drop-Then-Recovery)](https://arxiv.org/abs/2606.27755),
+    [faster KV cache compaction (ARC-KV)](https://arxiv.org/abs/2609.36835), and
+    [large-step gradient descent for logistic regression](https://arxiv.org/abs/2610.06675).
+    Congratulations to Guoheng, Zheyu, Xiaochuan, and all our coauthors!
+
 - date: "2026-12-07"
   text: >
     Our paper “Auditing Hidden Reasoning Charges in Commercial LLM APIs through Token-Usage Prediction” has been accepted for publication in *npj Artificial Intelligence*!
